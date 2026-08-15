@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOBusiness | School Supplies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink:#e88bab;--dark-pink:#c85c82;--light-pink:#fff1f6;--soft-pink:#ffe3ec;
+--text:#3d2630;--muted:#795d68;--white:#fff;--border:#f2ccd9;
+--shadow:0 12px 35px rgba(190,91,124,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:#fff9fb;color:var(--text)}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.navbar{max-width:1250px;height:78px;margin:auto;padding:0 25px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Playfair Display",serif;font-size:32px;font-weight:800;color:var(--dark-pink);letter-spacing:-1.5px}
+.logo span{color:#422630}
+.nav-links{display:flex;gap:5px;list-style:none}
+.nav-links button{background:none;border:0;padding:10px 12px;color:#634752;font-size:13px;font-weight:600;border-radius:20px}
+.nav-links button:hover,.nav-links button.active{background:var(--soft-pink);color:var(--dark-pink)}
+.nav-icons{display:flex;gap:8px}
+.icon-btn{position:relative;border:1px solid var(--border);background:#fff;width:42px;height:42px;border-radius:50%;font-size:18px}
+.icon-btn:hover{background:var(--soft-pink)}
+.cart-count{position:absolute;top:-4px;right:-2px;width:19px;height:19px;background:var(--dark-pink);color:white;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.menu-btn{display:none}
+.page{display:none;min-height:calc(100vh - 78px)}
+.page.active{display:block}
+.hero{max-width:1250px;min-height:620px;margin:auto;padding:65px 25px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero-text small,.section-title small{color:var(--dark-pink);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero-text h1{font-family:"Playfair Display",serif;font-size:68px;line-height:1.03;margin:15px 0 20px}
+.hero-text h1 span,.about-text h2 span{color:var(--dark-pink)}
+.hero-text p{color:var(--muted);font-size:17px;line-height:1.8;max-width:570px}
+.hero-buttons{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{border:0;padding:14px 23px;border-radius:30px;font-weight:700;transition:.25s}
+.primary-btn{background:var(--dark-pink);color:white;box-shadow:0 10px 25px rgba(200,92,130,.25)}
+.primary-btn:hover{transform:translateY(-3px);background:#b64e73}
+.secondary-btn{background:white;color:var(--dark-pink);border:1px solid var(--border)}
+.secondary-btn:hover{background:var(--soft-pink)}
+.hero-image{height:510px;border-radius:35px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;bottom:25px;left:25px;background:rgba(255,255,255,.94);padding:15px 20px;border-radius:20px;box-shadow:var(--shadow)}
+.hero-badge strong{display:block;color:var(--dark-pink)}
+.section{max-width:1200px;margin:auto;padding:60px 25px}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-family:"Playfair Display",serif;font-size:42px;margin-top:8px}
+.section-title p{color:var(--muted);margin-top:8px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card,.info-card,.cart-list,.summary-card,.track-card,.pickup-card,.review-form,.review-card,.login-container{
+background:white;border:1px solid var(--border);border-radius:25px;box-shadow:var(--shadow)
+}
+.feature-card{padding:30px;text-align:center}
+.feature-icon{width:58px;height:58px;background:var(--light-pink);display:flex;align-items:center;justify-content:center;border-radius:18px;margin:0 auto 18px;font-size:27px}
+.feature-card p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px}
+.shop-header{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:25px}
+.search-box{flex:1;min-width:230px}
+.search-box input{width:100%;border:1px solid var(--border);border-radius:30px;padding:14px 20px;outline:none;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--border);background:white;padding:10px 16px;border-radius:25px;font-size:13px;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:var(--dark-pink);color:white}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{background:white;border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.product-card:hover{transform:translateY(-6px)}
+.product-image{height:220px;overflow:hidden;background:#f9edf1}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover img{transform:scale(1.04)}
+.product-info{padding:18px}
+.product-category{color:var(--dark-pink);text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:800}
+.product-info h3{margin:5px 0;font-family:"Playfair Display",serif;font-size:20px}
+.product-description{font-size:12px;color:var(--muted);min-height:35px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.price{color:var(--dark-pink);font-weight:800;font-size:17px}
+.add-btn{border:0;background:var(--soft-pink);color:var(--dark-pink);width:39px;height:39px;border-radius:50%;font-size:20px;font-weight:bold}
+.add-btn:hover{background:var(--dark-pink);color:white}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.info-card{padding:30px}
+.info-card h3{font-family:"Playfair Display",serif;font-size:25px;margin-bottom:15px}
+.info-card p{color:var(--muted);line-height:1.8}
+.contact-list{list-style:none;margin-top:12px}
+.contact-list li{padding:13px 0;border-bottom:1px solid #f6e2e8}
+.about-wrapper{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+.about-photo{height:500px;border-radius:30px;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-text h2{font-family:"Playfair Display",serif;font-size:48px;margin:10px 0 20px}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:15px}
+.owner-box{display:flex;gap:15px;margin-top:25px}
+.owner{background:var(--light-pink);padding:15px 20px;border-radius:18px}
+.owner strong{color:var(--dark-pink)}
+.cart-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:25px}
+.cart-list,.summary-card,.track-card,.pickup-card{padding:25px}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid #f5e0e7}
+.cart-item:last-child{border-bottom:0}
+.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:15px}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty button{border:1px solid var(--border);background:white;width:27px;height:27px;border-radius:8px}
+.remove-btn{color:#bd577a;border:0;background:none;font-size:12px;margin-top:5px}
+.summary-card h3{font-family:"Playfair Display",serif;font-size:25px;margin-bottom:20px}
+.summary-row{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted)}
+.summary-total{border-top:1px solid var(--border);margin-top:10px;padding-top:18px;display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.login-warning{background:#fff3f6;color:#9b4969;padding:13px;border-radius:13px;font-size:13px;margin:15px 0}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px}
+.track-card input,.pickup-card select{width:100%;border:1px solid var(--border);padding:13px 15px;border-radius:12px;outline:none;margin:10px 0;background:white}
+.order-status{margin-top:18px;background:var(--light-pink);border-radius:15px;padding:18px;display:none}
+.order-status.show{display:block}
+.review-form{max-width:650px;margin:0 auto 40px;padding:25px}
+.review-form input,.review-form textarea,.review-form select{width:100%;border:1px solid var(--border);padding:13px;border-radius:12px;margin-bottom:12px;outline:none}
+.review-form textarea{resize:vertical;min-height:100px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{padding:22px}
+.stars{color:#e2a043;letter-spacing:2px;margin-bottom:10px}
+.review-card p{color:var(--muted);line-height:1.7;font-size:14px}
+.reviewer{margin-top:15px;font-weight:800;color:var(--dark-pink)}
+.login-container{max-width:470px;margin:60px auto;padding:35px}
+.login-container h2{font-family:"Playfair Display",serif;font-size:38px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);margin:8px 0 25px}
+.login-container input{width:100%;border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:12px;outline:none}
+.login-status{text-align:center;margin-top:15px;font-size:13px}
+.logged-box{text-align:center}.user-icon{font-size:50px;margin-bottom:10px}
+footer{background:#3b252d;color:white;padding:45px 25px 25px}
+.footer-content{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.footer-logo{font-family:"Playfair Display",serif;font-size:32px;color:#ffb3ca}
+footer p{color:#d8bec7;line-height:1.7;font-size:14px;margin-top:10px}
+footer h4{margin-bottom:12px}
+.footer-bottom{max-width:1200px;margin:35px auto 0;padding-top:20px;border-top:1px solid #65444f;text-align:center;color:#c9aeb8;font-size:12px}
+.toast{position:fixed;right:25px;bottom:25px;background:#3b252d;color:white;padding:14px 20px;border-radius:15px;transform:translateY(100px);opacity:0;transition:.3s;z-index:2000;font-size:14px}
+.toast.show{transform:translateY(0);opacity:1}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}.empty-icon{font-size:45px;margin-bottom:10px}
+@media(max-width:1050px){.nav-links button{padding:9px 7px;font-size:12px}.products-grid{grid-template-columns:repeat(3,1fr)}.hero-text h1{font-size:55px}}
+@media(max-width:800px){
+.menu-btn{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:white;padding:15px;flex-direction:column;border-bottom:1px solid var(--border)}
+.nav-links.open{display:flex}.nav-links button{width:100%;text-align:left;padding:13px}
+.hero{grid-template-columns:1fr;padding-top:40px}.hero-image{height:400px}.features,.reviews-grid{grid-template-columns:1fr}
+.products-grid{grid-template-columns:repeat(2,1fr)}.info-grid,.about-wrapper,.cart-layout,.track-grid{grid-template-columns:1fr}
+.about-photo{height:350px}.footer-content{grid-template-columns:1fr}
+}
+@media(max-width:500px){.logo{font-size:25px}.hero-text h1{font-size:45px}.products-grid{grid-template-columns:1fr}.product-image{height:250px}.section-title h2{font-size:34px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo">JO<span>Business</span></div>
+
+<ul class="nav-links" id="navLinks">
+<li><button class="nav-btn active" data-page="home">Home</button></li>
+<li><button class="nav-btn" data-page="shop">Shop / Products</button></li>
+<li><button class="nav-btn" data-page="contact">Contact Us</button></li>
+<li><button class="nav-btn" data-page="about">About Us</button></li>
+<li><button class="nav-btn" data-page="cart">Cart / Orders</button></li>
+<li><button class="nav-btn" data-page="reviews">Reviews</button></li>
+<li><button class="nav-btn" data-page="login">Log-in</button></li>
+</ul>
+
+<div class="nav-icons">
+<button class="icon-btn" onclick="showPage('cart')" title="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+<button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+<div class="hero">
+<div class="hero-text">
+<small>Study beautifully. Learn confidently.</small>
+<h1>School essentials,<br>made <span>lovely.</span></h1>
+<p>Welcome to JOBusiness, your aesthetic school-supplies shop. Find practical, affordable, and beautiful supplies for school, from everyday pens and notebooks to geometry sets and school bags.</p>
+<div class="hero-buttons">
+<button class="primary-btn" onclick="showPage('shop')">Shop Now →</button>
+<button class="secondary-btn" onclick="showPage('about')">Meet JOBusiness</button>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1000&q=85" alt="Real school supplies">
+<div class="hero-badge"><strong>JOBusiness</strong>Pretty supplies for everyday learning ✿</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><small>Why JOBusiness?</small><h2>Everything for your school days</h2><p>Simple, useful, aesthetic, and student-friendly.</p></div>
+<div class="features">
+<div class="feature-card"><div class="feature-icon">🎀</div><h3>Aesthetic Finds</h3><p>School essentials selected to make your study desk feel more inspiring.</p></div>
+<div class="feature-card"><div class="feature-icon">📚</div><h3>School Essentials</h3><p>Get supplies for classes, projects, notes, and everyday school life.</p></div>
+<div class="feature-card"><div class="feature-icon">💗</div><h3>Student Friendly</h3><p>Useful products presented in a clean, pink, student-friendly shop.</p></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="shop">
+<div class="section">
+<div class="section-title"><small>Our Collection</small><h2>Shop School Supplies</h2><p>Choose your favorites and add them to your cart.</p></div>
+
+<div class="shop-header">
+<div class="search-box"><input id="searchInput" type="text" placeholder="Search school supplies..." oninput="renderProducts()"></div>
+<div class="filters">
+<button class="filter-btn active" onclick="setFilter('All',this)">All</button>
+<button class="filter-btn" onclick="setFilter('Writing',this)">Writing</button>
+<button class="filter-btn" onclick="setFilter('Paper',this)">Paper</button>
+<button class="filter-btn" onclick="setFilter('Tools',this)">Tools</button>
+<button class="filter-btn" onclick="setFilter('Organization',this)">Organization</button>
+</div>
+</div>
+
+<div class="products-grid" id="productsGrid"></div>
+</div>
+</section>
+
+<section class="page" id="contact">
+<div class="section">
+<div class="section-title"><small>Get in touch</small><h2>Contact JOBusiness</h2><p>We'd love to hear from you.</p></div>
+
+<div class="info-grid">
+<div class="info-card">
+<h3>Let's talk 💌</h3>
+<p>Have a question about an order, product, or pick-up? Contact JOBusiness using the information below.</p>
+<ul class="contact-list">
+<li>🏪 <strong>Business:</strong> JOBusiness</li>
+<li>📍 <strong>Address:</strong> 7023, Molave, Zamboanga del Sur, Philippines</li>
+<li>📱 <strong>Phone:</strong> 09073338156</li>
+<li>📧 <strong>Email:</strong> jobaerahandra@gmail.com</li>
+</ul>
+</div>
+
+<div class="info-card">
+<h3>Send us a message</h3>
+<input id="contactName" placeholder="Your name" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px">
+<input id="contactEmail" placeholder="Your email" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px">
+<textarea id="contactMessage" placeholder="Your message" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;min-height:120px;resize:vertical"></textarea>
+<button class="primary-btn" onclick="sendMessage()">Send Message</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="about">
+<div class="section">
+<div class="about-wrapper">
+<div class="about-photo">
+<img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85" alt="Real books and study materials">
+</div>
+<div class="about-text">
+<small style="color:var(--dark-pink);font-weight:800;letter-spacing:2px">ABOUT JOBUSINESS</small>
+<h2>Made for students,<br>made with <span>heart.</span></h2>
+<p>JOBusiness is a student-focused school supplies business created to make school essentials easier to find while keeping them beautiful and enjoyable to use.</p>
+<p>From writing materials and notebooks to geometry tools, folders, colored pencils, and school bags, our goal is to bring together useful supplies for everyday learning.</p>
+<p>JOBusiness is owned by:</p>
+<div class="owner-box">
+<div class="owner">👩🏻‍💼<br><strong>Jobaerah Andra</strong></div>
+<div class="owner">👩🏻‍💼<br><strong>Regilyn Ybanez</strong></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="cart">
+<div class="section">
+<div class="section-title"><small>Your Shopping Space</small><h2>Cart & Orders</h2><p>You can add products without an account, but an account is required before purchasing.</p></div>
+
+<div class="cart-layout">
+<div class="cart-list">
+<h3>🛒 Your Cart</h3>
+<div id="cartItems"></div>
+</div>
+
+<div class="summary-card">
+<h3>Order Summary</h3>
+<div class="summary-row"><span>Items</span><strong id="summaryItems">0</strong></div>
+<div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">₱0.00</strong></div>
+<div class="summary-row"><span>Pick-up</span><strong>FREE</strong></div>
+<div class="summary-total"><span>Total</span><strong id="summaryTotal">₱0.00</strong></div>
+
+<div id="loginWarning" class="login-warning">🔐 You can add products to your cart as a guest, but you must log in before purchasing.</div>
+<button class="primary-btn" style="width:100%;margin-top:10px" onclick="checkout()">Proceed to Checkout</button>
+</div>
+</div>
+
+<div class="track-grid">
+<div class="track-card">
+<h3>📦 Track Your Order</h3>
+<p style="color:var(--muted);margin-top:7px">Enter your order number to check its status.</p>
+<input id="trackingNumber" placeholder="Example: JOB-1001">
+<button class="primary-btn" onclick="trackOrder()">Track Order</button>
+<div class="order-status" id="orderStatus"></div>
+</div>
+
+<div class="pickup-card">
+<h3>📍 Pick-up Location</h3>
+<p style="color:var(--muted);margin:10px 0">Orders may be picked up at the selected location.</p>
+<select id="pickupLocation">
+<option>JOBusiness Main Pick-up Point — Molave</option>
+<option>Molave Public Area Pick-up Point</option>
+<option>Arrange with JOBusiness</option>
+</select>
+<div style="background:var(--light-pink);padding:15px;border-radius:15px;margin-top:10px;font-size:13px;color:var(--muted)">
+<strong style="color:var(--dark-pink)">📍 Address</strong><br>
+7023, Molave, Zamboanga del Sur, Philippines
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="reviews">
+<div class="section">
+<div class="section-title"><small>Customer Love</small><h2>Reviews</h2><p>Share your experience with JOBusiness.</p></div>
+
+<div class="review-form">
+<h3 style="margin-bottom:15px">Write a Review ✨</h3>
+<input id="reviewName" placeholder="Your name">
+<select id="reviewRating">
+<option value="5">★★★★★ — Excellent</option>
+<option value="4">★★★★☆ — Great</option>
+<option value="3">★★★☆☆ — Good</option>
+<option value="2">★★☆☆☆ — Fair</option>
+<option value="1">★☆☆☆☆ — Needs improvement</option>
+</select>
+<textarea id="reviewText" placeholder="Tell us about your experience..."></textarea>
+<button class="primary-btn" onclick="submitReview()">Submit Review</button>
+</div>
+
+<div class="reviews-grid" id="reviewsGrid"></div>
+</div>
+</section>
+
+<section class="page" id="login">
+<div class="section">
+<div class="login-container" id="loginBox"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-content">
+<div>
+<div class="footer-logo">JO<span style="color:white">Business</span></div>
+<p>Aesthetic and practical school supplies for students who want to make every study session a little more beautiful.</p>
+</div>
+<div><h4>Quick Links</h4><p>Shop / Products</p><p>About Us</p><p>Reviews</p><p>Track Order</p></div>
+<div><h4>Contact</h4><p>📍 7023, Molave, Zamboanga del Sur</p><p>📱 09073338156</p><p>📧 jobaerahandra@gmail.com</p></div>
+</div>
+<div class="footer-bottom">© 2026 JOBusiness. All rights reserved.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   PRODUCTS
+   The four corrected images below are REAL photographs/
+   public-domain or Creative Commons images from Wikimedia
+   Commons. Their subjects visibly match their product names.
+========================================================= */
+
+const products=[
+{
+id:1,name:"Pencil",category:"Writing",price:15,
+description:"Classic graphite pencil for everyday writing and notes.",
+image:"https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=85"
+},
+{
+id:2,name:"Ballpoint Pen",category:"Writing",price:20,
+description:"Real ballpoint pen for smooth everyday writing.",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ballpoint%20Pen.jpg"
+},
+{
+id:3,name:"Notebook",category:"Paper",price:65,
+description:"A practical notebook for notes, lessons, and ideas.",
+image:"https://images.unsplash.com/photo-1531346680769-a1d79b57de5c?auto=format&fit=crop&w=800&q=85"
+},
+{
+id:4,name:"Ruler",category:"Tools",price:25,
+description:"Real school rulers with visible measurement markings.",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/School%20Rulers.jpg"
+},
+{
+id:5,name:"Eraser",category:"Writing",price:12,
+description:"Soft eraser for clean and easy corrections.",
+image:"https://images.unsplash.com/photo-1598520106830-8c45c2035460?auto=format&fit=crop&w=800&q=85"
+},
+{
+id:6,name:"Scissors",category:"Tools",price:55,
+description:"Real pair of scissors suitable for school projects and crafts.",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Scissors%20image.jpg"
+},
+{
+id:7,name:"Geometry Set",category:"Tools",price:85,
+description:"Real geometric set containing common geometry instruments.",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Geometric_Set_%28PSF%29.png"
+},
+{
+id:8,name:"Colored Pencils",category:"Writing",price:95,
+description:"Colorful pencils for creative school projects.",
+image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85"
+},
+{
+id:9,name:"Folder",category:"Organization",price:35,
+description:"Keep worksheets, papers, and assignments organized.",
+image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85"
+},
+{
+id:10,name:"School Bag",category:"Organization",price:650,
+description:"A practical school bag for carrying everyday essentials.",
+image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85"
+}
+];
+
+/* =========================================================
+   IMPORTANT ACCOUNT/CART RULE
+   ---------------------------------------------------------
+   Guest users CAN add to cart.
+   Once an account is logged in, they CAN purchase.
+   When LOG OUT is pressed, BOTH CART AND PURCHASE HISTORY
+   ARE IMMEDIATELY DELETED.
+========================================================= */
+
+let cart=JSON.parse(localStorage.getItem("jobusinessCart"))||[];
+let currentUser=JSON.parse(localStorage.getItem("jobusinessCurrentUser"))||null;
+let orders=JSON.parse(localStorage.getItem("jobusinessOrders"))||[];
+let reviews=JSON.parse(localStorage.getItem("jobusinessReviews"))||[
+{name:"Aira",rating:5,text:"The supplies are cute and really useful for school!"},
+{name:"Mika",rating:5,text:"I love the aesthetic theme. The notebook and pens are my favorites."},
+{name:"Sofia",rating:4,text:"Good selection of school essentials and easy to use."}
+];
+let currentFilter="All";
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.page===page);
+});
+
+document.getElementById("navLinks").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
+
+if(page==="cart")renderCart();
+if(page==="reviews")renderReviews();
+if(page==="login")renderLogin();
+}
+
+document.querySelectorAll(".nav-btn").forEach(button=>{
+button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("open");
+}
+
+function renderProducts(){
+const grid=document.getElementById("productsGrid");
+const search=document.getElementById("searchInput").value.toLowerCase();
+
+const filtered=products.filter(product=>{
+const matchesFilter=currentFilter==="All"||product.category===currentFilter;
+const matchesSearch=product.name.toLowerCase().includes(search)||product.category.toLowerCase().includes(search);
+return matchesFilter&&matchesSearch;
+});
+
+if(!filtered.length){
+grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><h3>No products found</h3><p>Try another search.</p></div>';
+return;
+}
+
+grid.innerHTML=filtered.map(product=>`
+<div class="product-card">
+<div class="product-image">
+<img src="${product.image}" alt="${escapeHTML(product.name)}" loading="lazy"
+onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=85'">
+</div>
+<div class="product-info">
+<div class="product-category">${product.category}</div>
+<h3>${product.name}</h3>
+<p class="product-description">${product.description}</p>
+<div class="product-bottom">
+<div class="price">₱${product.price.toFixed(2)}</div>
+<button class="add-btn" onclick="addToCart(${product.id})" title="Add to cart">+</button>
+</div>
+</div>
+</div>
+`).join("");
+}
+
+function setFilter(filter,button){
+currentFilter=filter;
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
+}
+
+function saveCart(){
+localStorage.setItem("jobusinessCart",JSON.stringify(cart));
+updateCartCount();
+}
+
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+const existing=cart.find(item=>item.id===id);
+if(existing)existing.quantity++;
+else cart.push({id,quantity:1});
+saveCart();
+showToast(product.name+" added to your cart! 💗");
+}
+
+function removeFromCart(id){
+cart=cart.filter(item=>item.id!==id);
+saveCart();
+renderCart();
+}
+
+function changeQuantity(id,amount){
+const item=cart.find(item=>item.id===id);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0){removeFromCart(id);return;}
+saveCart();
+renderCart();
+}
+
+function updateCartCount(){
+document.getElementById("cartCount").textContent=
+cart.reduce((sum,item)=>sum+item.quantity,0);
+}
+
+function renderCart(){
+const container=document.getElementById("cartItems");
+
+if(!cart.length){
+container.innerHTML=`
+<div class="empty">
+<div class="empty-icon">🛒</div>
+<h3>Your cart is empty</h3>
+<p>Add some school supplies from the shop.</p>
+<button class="primary-btn" style="margin-top:15px" onclick="showPage('shop')">Browse Products</button>
+</div>`;
+}else{
+container.innerHTML=cart.map(item=>{
+const product=products.find(p=>p.id===item.id);
+return `
+<div class="cart-item">
+<img src="${product.image}" alt="${escapeHTML(product.name)}"
+onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=500&q=80'">
+<div>
+<h4>${product.name}</h4>
+<small>₱${product.price.toFixed(2)} each</small>
+<div class="qty">
+<button onclick="changeQuantity(${product.id},-1)">−</button>
+<strong>${item.quantity}</strong>
+<button onclick="changeQuantity(${product.id},1)">+</button>
+</div>
+<button class="remove-btn" onclick="removeFromCart(${product.id})">Remove</button>
+</div>
+<strong>₱${(product.price*item.quantity).toFixed(2)}</strong>
+</div>`;
+}).join("");
+}
+
+const itemCount=cart.reduce((sum,item)=>sum+item.quantity,0);
+const subtotal=cart.reduce((sum,item)=>{
+const product=products.find(p=>p.id===item.id);
+return sum+product.price*item.quantity;
+},0);
+
+document.getElementById("summaryItems").textContent=itemCount;
+document.getElementById("summarySubtotal").textContent="₱"+subtotal.toFixed(2);
+document.getElementById("summaryTotal").textContent="₱"+subtotal.toFixed(2);
+document.getElementById("loginWarning").style.display=currentUser?"none":"block";
+}
+
+function checkout(){
+if(!cart.length){showToast("Your cart is empty.");return;}
+if(!currentUser){
+showToast("Please log in before purchasing. 🔐");
+showPage("login");
+return;
+}
+
+const pickup=document.getElementById("pickupLocation").value;
+const orderNumber="JOB-"+Math.floor(1000+Math.random()*9000);
+const total=cart.reduce((sum,item)=>{
+const product=products.find(p=>p.id===item.id);
+return sum+product.price*item.quantity;
+},0);
+
+orders.push({
+orderNumber,user:currentUser.email,items:[...cart],total,pickup,
+status:"Preparing",date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("jobusinessOrders",JSON.stringify(orders));
+
+cart=[];
+saveCart();
+renderCart();
+
+alert("Order placed successfully! 💗\n\nOrder Number: "+orderNumber+
+"\nTotal: ₱"+total.toFixed(2)+
+"\nPick-up: "+pickup+
+"\n\nKeep your order number for tracking.");
+}
+
+function trackOrder(){
+const number=document.getElementById("trackingNumber").value.trim().toUpperCase();
+const status=document.getElementById("orderStatus");
+
+if(!number){showToast("Please enter an order number.");return;}
+
+const order=orders.find(o=>o.orderNumber===number);
+status.classList.add("show");
+
+if(!order){
+status.innerHTML="<strong>Order not found.</strong><br>Please check your order number.";
+return;
+}
+
+status.innerHTML=`
+<strong style="color:var(--dark-pink)">Order ${order.orderNumber}</strong><br><br>
+📦 Status: <strong>${order.status}</strong><br>
+💰 Total: <strong>₱${order.total.toFixed(2)}</strong><br>
+📍 Pick-up: ${order.pickup}<br>
+📅 Date: ${order.date}`;
+}
+
+function registerUser(){
+const name=document.getElementById("registerName").value.trim();
+const email=document.getElementById("registerEmail").value.trim();
+const password=document.getElementById("registerPassword").value;
+
+if(!name||!email||!password){setLoginStatus("Please complete all registration fields.");return;}
+
+let users=JSON.parse(localStorage.getItem("jobusinessUsers"))||[];
+
+if(users.some(u=>u.email.toLowerCase()===email.toLowerCase())){
+setLoginStatus("An account with this email already exists.");
+return;
+}
+
+users.push({name,email,password});
+localStorage.setItem("jobusinessUsers",JSON.stringify(users));
+
+currentUser={name,email};
+localStorage.setItem("jobusinessCurrentUser",JSON.stringify(currentUser));
+
+showToast("Account created successfully! 💗");
+renderLogin();
+renderCart();
+}
+
+function loginUser(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const users=JSON.parse(localStorage.getItem("jobusinessUsers"))||[];
+
+const user=users.find(u=>u.email.toLowerCase()===email.toLowerCase()&&u.password===password);
+
+if(!user){setLoginStatus("Incorrect email or password.");return;}
+
+currentUser={name:user.name,email:user.email};
+localStorage.setItem("jobusinessCurrentUser",JSON.stringify(currentUser));
+
+showToast("Welcome back, "+user.name+"! 💗");
+renderLogin();
+renderCart();
+}
+
+/* THIS IS THE REQUIRED LOGOUT BEHAVIOR */
+function logoutUser(){
+/* Delete cart immediately */
+cart=[];
+localStorage.removeItem("jobusinessCart");
+
+/* Delete all purchase/order history immediately */
+orders=[];
+localStorage.removeItem("jobusinessOrders");
+
+/* Delete logged-in session */
+currentUser=null;
+localStorage.removeItem("jobusinessCurrentUser");
+
+updateCartCount();
+showToast("Logged out. Cart and purchases were removed. 💗");
+renderLogin();
+renderCart();
+}
+
+function renderLogin(){
+const box=document.getElementById("loginBox");
+
+if(currentUser){
+box.innerHTML=`
+<div class="logged-box">
+<div class="user-icon">👤</div>
+<h2>Hello, ${escapeHTML(currentUser.name)}!</h2>
+<p class="subtitle">You are currently logged in.</p>
+<div style="background:var(--light-pink);padding:18px;border-radius:15px;margin:20px 0">
+<strong>Email</strong><br>${escapeHTML(currentUser.email)}
+</div>
+<button class="secondary-btn" style="width:100%" onclick="logoutUser()">Log Out</button>
+</div>`;
+}else{
+box.innerHTML=`
+<h2>Welcome back 💗</h2>
+<p class="subtitle">Log in to purchase your items.</p>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="primary-btn" style="width:100%" onclick="loginUser()">Log In</button>
+<div style="text-align:center;margin:20px 0;color:#a6818e">or create an account</div>
+<input id="registerName" placeholder="Full name">
+<input id="registerEmail" type="email" placeholder="Email address">
+<input id="registerPassword" type="password" placeholder="Create password">
+<button class="secondary-btn" style="width:100%" onclick="registerUser()">Create Account</button>
+<div class="login-status" id="loginStatus"></div>`;
+}
+}
+
+function setLoginStatus(message){
+const status=document.getElementById("loginStatus");
+if(status)status.textContent=message;
+}
+
+function renderReviews(){
+document.getElementById("reviewsGrid").innerHTML=reviews.map(review=>`
+<div class="review-card">
+<div class="stars">${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</div>
+<p>"${escapeHTML(review.text)}"</p>
+<div class="reviewer">— ${escapeHTML(review.name)}</div>
+</div>`).join("");
+}
+
+function submitReview(){
+const name=document.getElementById("reviewName").value.trim();
+const rating=Number(document.getElementById("reviewRating").value);
+const text=document.getElementById("reviewText").value.trim();
+
+if(!name||!text){showToast("Please complete your review.");return;}
+
+reviews.unshift({name,rating,text});
+localStorage.setItem("jobusinessReviews",JSON.stringify(reviews));
+
+document.getElementById("reviewName").value="";
+document.getElementById("reviewText").value="";
+renderReviews();
+showToast("Thank you for your review! ⭐");
+}
+
+function sendMessage(){
+const name=document.getElementById("contactName").value.trim();
+const email=document.getElementById("contactEmail").value.trim();
+const message=document.getElementById("contactMessage").value.trim();
+
+if(!name||!email||!message){showToast("Please complete the message form.");return;}
+
+showToast("Message ready to be sent! 💌");
+document.getElementById("contactName").value="";
+document.getElementById("contactEmail").value="";
+document.getElementById("contactMessage").value="";
+}
+
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+setTimeout(()=>toast.classList.remove("show"),2800);
+}
+
+function escapeHTML(text){
+return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+
+/* INITIALIZE */
+renderProducts();
+renderCart();
+renderReviews();
+renderLogin();
+updateCartCount();
+</script>
+</body>
+</html>
